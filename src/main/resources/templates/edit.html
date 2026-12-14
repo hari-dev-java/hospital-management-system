@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Details Edit Pages</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial;
+        background: linear-gradient(120deg, #89f7fe, #66a6ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        animation: fadeIn 1s ease-in;
+        width: 350px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    td {
+        padding: 10px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+        border-color: #66a6ff;
+        box-shadow: 0 0 5px #66a6ff;
+        outline: none;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn {
+        background: linear-gradient(to right, #43cea2, #185a9d);
+    }
+
+    .reset-btn {
+        background: linear-gradient(to right, #ff512f, #dd2476);
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const inputs = document.querySelectorAll("input[type='text']");
+
+    inputs.forEach((input, index) => {
+        input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                let next = inputs[index + 1];
+                if (next) {
+                    next.focus();
+                } else {
+                    input.form.submit();
+                }
+            }
+        });
+    });
+});
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🩺 Edit Doctor Details</h1>
+
+    <!-- ✅ Thymeleaf Form -->
+    <form th:action="@{/hospital/edit}" th:object="${dvo}" method="post">
+        <table>
+            <tr>
+                <td>Doctor Id</td>
+                <td>
+                    <input type="text" th:field="*{did}" readonly="true"/>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Doctor Name</td>
+                <td>
+                    <input type="text" th:field="*{name}"/>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Doctor Address</td>
+                <td>
+                    <input type="text" th:field="*{addrs}"/>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Doctor Fee</td>
+                <td>
+                    <input type="text" th:field="*{fee}"/>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button type="submit" class="btn submit-btn">Update Details</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button type="reset" class="btn reset-btn">Cancel</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+</body>
+</html>

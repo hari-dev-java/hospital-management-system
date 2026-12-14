@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Report</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(120deg, #84fab0, #8fd3f4);
+            animation: bgMove 10s infinite alternate;
+        }
+
+        @keyframes bgMove {
+            from { background-position: left; }
+            to { background-position: right; }
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        th {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            text-align: center;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #d1f0ff;
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg {
+            text-align: center;
+            color: yellow;
+            font-size: 22px;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 30px;
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(to right, #ff512f, #dd2476);
+        }
+
+        img {
+            width: 30px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .no-record {
+            text-align: center;
+            color: red;
+            font-size: 24px;
+            font-weight: bold;
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-5px); }
+            to { transform: translateX(5px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📋 Doctors Report</h1>
+
+<!-- IF list is NOT empty -->
+<div th:if="${listVo != null and !listVo.isEmpty()}">
+    <table>
+        <tr>
+            <th>Doctor Id</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Fee</th>
+            <th>Discount</th>
+            <th>Final Fee</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="vo : ${listVo}">
+            <td th:text="${vo.did}"></td>
+            <td th:text="${vo.name}"></td>
+            <td th:text="${vo.addrs}"></td>
+            <td th:text="${vo.fee}"></td>
+            <td th:text="${vo.discount}"></td>
+            <td th:text="${vo.netFee}"></td>
+            <td>
+                <a th:href="@{/hospital/edit(id=${vo.did})}">
+                    <img th:src="@{/images/edit.jpg}" width="20" height="30"/>
+                </a>
+                &nbsp;
+                <a th:href="@{/hospital/delete(id=${vo.did})}" 
+                   onclick="return confirm('Are you sure you want to delete?');">
+                    <img th:src="@{/images/delete.jpg}" width="20" height="30"/>
+                </a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- IF list is empty -->
+<div th:if="${listVo == null or listVo.isEmpty()}" class="no-record">
+    ❌ No Records Found
+</div>
+
+<br>
+
+<div class="msg" th:text="${resultMsg}"></div>
+
+<div class="btn-container">
+    <a th:href="@{/add}" class="btn">
+        ➕ Add Doctor 
+        <img th:src="@{/images/add.jpg}"/>
+    </a>
+
+    <a th:href="@{/}" class="btn">
+        🏠 Home 
+        <img th:src="@{/images/home.jpg}"/>
+    </a>
+</div>
+
+</body>
+</html>
